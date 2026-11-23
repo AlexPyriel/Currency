@@ -14,7 +14,12 @@ Assembly name: `GDF.Currency`
   `CurrencySpendRejectedMessage` on every refused spend.
 - Every mutation takes a mandatory `reason` string for analytics and debugging.
 - Design-time definitions in a `CurrencyRepository` SO: id, display name, icon, default value, rarity.
-- Persistent wallet (`Current`, `EarnedTotal`) through `com.gdf.local-data-storage`.
+- Persistent wallet (`Current`, `EarnedTotal`) through `com.gdf.local-data-storage`. Amounts are `long`; balances
+  never go below zero and stop at `long.MaxValue`.
+- Every change is saved before it applies: when the save fails, the balance stays as it was and the storage exception
+  reaches the caller, so a purchase is not completed with unsaved money.
+- The first call loads the wallet, so currency granted before `Initialize` is kept.
+- A change made from a message handler is published after the message that caused it.
 - Starter kit friendly: an empty repository means "no currencies registered", and the service becomes a safe no-op surface.
 - VContainer installer; public `sealed` `CurrencyService` for any other DI container.
 
@@ -22,7 +27,7 @@ Assembly name: `GDF.Currency`
 
 - Unity `6000.0+`
 - `com.gdf.config-repository` `1.1.0+`
-- `com.gdf.local-data-storage` `3.0.0+`
+- `com.gdf.local-data-storage` `4.0.0+`
 - `com.cysharp.messagepipe` `1.8.2+` (required). The host registers MessagePipe once at its composition root;
   the package installer does not.
 - `jp.hadashikick.vcontainer` and `com.cysharp.messagepipe.vcontainer` when using the bundled installer.
@@ -32,7 +37,7 @@ Assembly name: `GDF.Currency`
 Add this dependency to `Packages/manifest.json`:
 
 ```json
-"com.gdf.currency": "https://github.com/AlexPyriel/Currency.git#v2.0.0"
+"com.gdf.currency": "https://github.com/AlexPyriel/Currency.git#v3.0.0"
 ```
 
 For development tracking (not recommended for production), use `#main` instead of a tag.
@@ -40,7 +45,7 @@ For development tracking (not recommended for production), use `#main` instead o
 You can also install it from Unity Package Manager:
 
 - `Window -> Package Manager -> + -> Add package from git URL...`
-- `https://github.com/AlexPyriel/Currency.git#v2.0.0`
+- `https://github.com/AlexPyriel/Currency.git#v3.0.0`
 
 ## Usage
 
@@ -89,7 +94,7 @@ _wallet.Add("gold", 50, "level_reward");
 if (_wallet.Spend("gems", 10, "revive"))
     GrantRevive();
 
-int goldSinceStart = _wallet.GetEarnedTotal("gold");
+long goldSinceStart = _wallet.GetEarnedTotal("gold");
 ```
 
 ### 5. React to changes
@@ -112,8 +117,8 @@ _spendRejected.Subscribe(message => _shop.OfferPack(message.CurrencyId, message.
 
 `CurrencyChangedMessage` is published after the wallet is persisted, only when the balance actually changes;
 `Initialize` publishes nothing. `CurrencySpendRejectedMessage` is published only for insufficient funds, not for
-unknown identifiers or non-positive amounts. A subscriber exception propagates to the mutating call, the same as a
-C# event.
+unknown identifiers or non-positive amounts. Messages go out one at a time in the order of the changes; a subscriber
+exception is logged and does not reach the mutating call, and the remaining messages are still delivered.
 
 ## Assembly Definition Notes
 

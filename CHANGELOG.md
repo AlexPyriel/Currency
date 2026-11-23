@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.0.0] - 2026-11-23
+
+Amounts are `long`: code that stores balances in `int` must widen them.
+
+### Changed
+
+- `Get`, `GetEarnedTotal`, `Set`, `Add`, `Spend`, `CurrencyWalletEntry` and both messages use `long`.
+- A failed save throws from the mutating call and leaves the balance unchanged.
+- The first call loads the wallet; `Initialize` reloads it.
+- A subscriber exception is logged instead of reaching the mutating call.
+- Depends on `com.gdf.local-data-storage >= 4.0.0`.
+
+### Fixed
+
+- A failed save no longer leaves a spend or a grant applied in memory only.
+- Large amounts no longer wrap the balance negative; it stops at `long.MaxValue`.
+- Currency granted before `Initialize` is no longer lost.
+- A change made from a message handler is no longer delivered before the change that caused it.
+
 ## [2.0.0] - 2026-11-06
 
 Breaking release. The wallet publishes MessagePipe messages instead of a C# event, and every mutation

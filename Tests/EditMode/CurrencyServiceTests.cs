@@ -5,6 +5,7 @@ using Cysharp.Threading.Tasks;
 using GDF.Currency.Config;
 using GDF.Currency.Data;
 using GDF.Currency.Messages;
+using GDF.Currency.Tests.EditMode.Fakes;
 using LocalDataStorage;
 using MessagePipe;
 using NUnit.Framework;
@@ -221,7 +222,7 @@ namespace GDF.Currency.Tests.EditMode
             return new Internal.CurrencyService(_repo, _storage, _changedPublisher, _rejectedPublisher);
         }
 
-        private static void AssertChanged(CurrencyChangedMessage message, string id, int oldValue, int newValue, string reason)
+        private static void AssertChanged(CurrencyChangedMessage message, string id, long oldValue, long newValue, string reason)
         {
             Assert.AreEqual(id, message.CurrencyId);
             Assert.AreEqual(oldValue, message.OldValue);
@@ -233,34 +234,6 @@ namespace GDF.Currency.Tests.EditMode
         {
             // Repository.TrySet wires the id; DefaultValue stays 0 (it is a private serialized field).
             repo.TrySet(id, new CurrencyConfig());
-        }
-
-        private sealed class InMemoryStorage : ILocalDataStorage
-        {
-            private readonly Dictionary<Type, LocalData> _store = new();
-            public event Action<Type> DataSaved;
-            public event Action<Type> DataDeleted;
-            public event Action AllDeleted;
-
-            public void Save<T>(T data) where T : LocalData { _store[typeof(T)] = data; DataSaved?.Invoke(typeof(T)); }
-            public void Save<T>(string slot, T data) where T : LocalData => Save(data);
-            public bool TryLoad<T>(out T data) where T : LocalData
-            {
-                if (_store.TryGetValue(typeof(T), out LocalData stored) && stored is T typed) { data = typed; return true; }
-                data = null; return false;
-            }
-            public bool TryLoad<T>(string slot, out T data) where T : LocalData => TryLoad(out data);
-            public void Delete<T>() where T : LocalData { _store.Remove(typeof(T)); DataDeleted?.Invoke(typeof(T)); }
-            public void Delete<T>(string slot) where T : LocalData => Delete<T>();
-            public IEnumerable<string> ListSlots<T>() where T : LocalData => _store.ContainsKey(typeof(T)) ? new[] { string.Empty } : Array.Empty<string>();
-            public void DeleteAll() { _store.Clear(); AllDeleted?.Invoke(); }
-
-            public UniTask SaveAsync<T>(T data, CancellationToken ct = default) where T : LocalData { Save(data); return UniTask.CompletedTask; }
-            public UniTask SaveAsync<T>(string slot, T data, CancellationToken ct = default) where T : LocalData { Save(data); return UniTask.CompletedTask; }
-            public UniTask<(bool Found, T Data)> TryLoadAsync<T>(CancellationToken ct = default) where T : LocalData => UniTask.FromResult<(bool, T)>((TryLoad(out T d), d));
-            public UniTask<(bool Found, T Data)> TryLoadAsync<T>(string slot, CancellationToken ct = default) where T : LocalData => UniTask.FromResult<(bool, T)>((TryLoad(out T d), d));
-            public UniTask DeleteAsync<T>(string slot = "", CancellationToken ct = default) where T : LocalData { Delete<T>(); return UniTask.CompletedTask; }
-            public UniTask DeleteAllAsync(CancellationToken ct = default) { DeleteAll(); return UniTask.CompletedTask; }
         }
     }
 }

@@ -11,7 +11,7 @@ namespace GDF.Currency.Messages
         /// <param name="requested">Amount the caller tried to spend.</param>
         /// <param name="available">Balance at the moment of the attempt.</param>
         /// <param name="reason">Caller-supplied reason of the attempted spend.</param>
-        public CurrencySpendRejectedMessage(string currencyId, int requested, int available, string reason)
+        public CurrencySpendRejectedMessage(string currencyId, long requested, long available, string reason)
         {
             CurrencyId = currencyId;
             Requested = requested;
@@ -23,10 +23,10 @@ namespace GDF.Currency.Messages
         public string CurrencyId { get; }
 
         /// <summary>Amount the caller tried to spend.</summary>
-        public int Requested { get; }
+        public long Requested { get; }
 
         /// <summary>Balance at the moment of the attempt; always below <see cref="Requested"/>.</summary>
-        public int Available { get; }
+        public long Available { get; }
 
         /// <summary>Caller-supplied reason of the attempted spend.</summary>
         public string Reason { get; }

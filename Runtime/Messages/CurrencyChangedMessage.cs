@@ -11,7 +11,7 @@ namespace GDF.Currency.Messages
         /// <param name="oldValue">Balance before the change.</param>
         /// <param name="newValue">Balance after the change.</param>
         /// <param name="reason">Caller-supplied reason, for example <c>"shop_purchase"</c>.</param>
-        public CurrencyChangedMessage(string currencyId, int oldValue, int newValue, string reason)
+        public CurrencyChangedMessage(string currencyId, long oldValue, long newValue, string reason)
         {
             CurrencyId = currencyId;
             OldValue = oldValue;
@@ -23,13 +23,13 @@ namespace GDF.Currency.Messages
         public string CurrencyId { get; }
 
         /// <summary>Balance before the change.</summary>
-        public int OldValue { get; }
+        public long OldValue { get; }
 
         /// <summary>Balance after the change.</summary>
-        public int NewValue { get; }
+        public long NewValue { get; }
 
         /// <summary>Signed difference <c>NewValue - OldValue</c>; positive for income, negative for spending.</summary>
-        public int Delta => NewValue - OldValue;
+        public long Delta => NewValue - OldValue;
 
         /// <summary>Caller-supplied reason, for example <c>"shop_purchase"</c> or <c>"level_reward"</c>.</summary>
         public string Reason { get; }

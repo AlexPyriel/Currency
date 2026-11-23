@@ -10,9 +10,9 @@ namespace GDF.Currency.Data
         public string CurrencyId;
 
         /// <summary>Current balance (never negative).</summary>
-        public int Current;
+        public long Current;
 
         /// <summary>Running total of all amounts ever received (for analytics / achievements).</summary>
-        public int EarnedTotal;
+        public long EarnedTotal;
     }
 }
