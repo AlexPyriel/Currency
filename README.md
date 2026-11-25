@@ -26,7 +26,7 @@ Assembly name: `GDF.Currency`
 ## Requirements
 
 - Unity `6000.0+`
-- `com.gdf.config-repository` `1.1.0+`
+- `com.gdf.config-repository` `1.2.0+`
 - `com.gdf.local-data-storage` `4.0.0+`
 - `com.cysharp.messagepipe` `1.8.2+` (required). The host registers MessagePipe once at its composition root;
   the package installer does not.
@@ -34,11 +34,19 @@ Assembly name: `GDF.Currency`
 
 ## Installation (UPM via Git)
 
-Add this dependency to `Packages/manifest.json`:
+Add the package and its git-hosted dependencies to `Packages/manifest.json`. Package Manager reads only version
+numbers from a package's own `dependencies`, so it cannot fetch git-hosted ones by itself; skip lines the project
+already has:
 
 ```json
-"com.gdf.currency": "https://github.com/AlexPyriel/Currency.git#v3.0.0"
+"com.gdf.currency": "https://github.com/AlexPyriel/Currency.git#v3.0.0",
+"com.gdf.config-repository": "https://github.com/AlexPyriel/ConfigRepository.git#v1.2.0",
+"com.gdf.local-data-storage": "https://github.com/AlexPyriel/LocalDataStorage.git#v4.0.0",
+"com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
+"com.cysharp.messagepipe": "https://github.com/Cysharp/MessagePipe.git?path=src/MessagePipe.Unity/Assets/Plugins/MessagePipe#1.8.2"
 ```
+
+`AYellowpaper.SerializedCollections` is required as well: see the `com.gdf.config-repository` README.
 
 For development tracking (not recommended for production), use `#main` instead of a tag.
 

@@ -12,9 +12,9 @@
     "url": "https://github.com/AlexPyriel/Currency.git"
   },
   "dependencies": {
-    "com.gdf.config-repository": "https://github.com/AlexPyriel/ConfigRepository.git#v1.1.0",
-    "com.gdf.local-data-storage": "https://github.com/AlexPyriel/LocalDataStorage.git#v4.0.0",
-    "com.cysharp.messagepipe": "1.8.2"
+    "com.cysharp.messagepipe": "1.8.2",
+    "com.gdf.config-repository": "1.2.0",
+    "com.gdf.local-data-storage": "4.0.0"
   },
   "keywords": [
     "currency",
