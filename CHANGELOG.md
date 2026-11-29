@@ -18,6 +18,8 @@ Amounts are `long`: code that stores balances in `int` must widen them.
 - Large amounts no longer wrap the balance negative; it stops at `long.MaxValue`.
 - Currency granted before `Initialize` is no longer lost.
 - A change made from a message handler is no longer delivered before the change that caused it.
+- The services start under Medium and High managed code stripping: their constructors are marked `[Preserve]`,
+  so VContainer can still create them after the Unity linker runs.
 
 ## [2.0.0] - 2026-11-06
 

@@ -6,6 +6,7 @@ using GDF.Currency.Messages;
 using LocalDataStorage;
 using MessagePipe;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace GDF.Currency.Internal
 {
@@ -31,6 +32,7 @@ namespace GDF.Currency.Internal
         /// <param name="storage">Storage that persists <see cref="CurrencyWalletData"/>.</param>
         /// <param name="changedPublisher">Channel for <see cref="CurrencyChangedMessage"/>.</param>
         /// <param name="spendRejectedPublisher">Channel for <see cref="CurrencySpendRejectedMessage"/>.</param>
+        [Preserve]
         public CurrencyService(
             CurrencyRepository repository,
             ILocalDataStorage storage,
