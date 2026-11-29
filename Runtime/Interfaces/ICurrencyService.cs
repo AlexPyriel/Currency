@@ -2,7 +2,7 @@ namespace GDF.Currency
 {
     /// <summary>
     /// Multi-currency wallet. Config is pulled from <see cref="Config.CurrencyRepository"/>; state
-    /// persists through <see cref="LocalDataStorage.ILocalDataStorage"/>. Balances are read with
+    /// persists through <see cref="GDF.LocalDataStorage.ILocalDataStorage"/>. Balances are read with
     /// queries; every change is published as <see cref="Messages.CurrencyChangedMessage"/> and every
     /// refused spend as <see cref="Messages.CurrencySpendRejectedMessage"/> through MessagePipe.
     /// Mutations are safe no-ops on unknown identifiers and emit a warning rather than throwing. Balances never go

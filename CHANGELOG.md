@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.0] - Unreleased
+
+### Changed (breaking)
+
+- Requires `com.gdf.config-repository` 2.0.0 and `com.gdf.local-data-storage` 5.0.0, whose namespace is
+  `GDF.ConfigRepository` and `GDF.LocalDataStorage`. The package's own API does not change.
+
 ## [3.0.0] - 2026-11-29
 
 Amounts are `long`: code that stores balances in `int` must widen them.

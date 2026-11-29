@@ -6,7 +6,7 @@ using GDF.Currency.Config;
 using GDF.Currency.Data;
 using GDF.Currency.Messages;
 using GDF.Currency.Tests.EditMode.Fakes;
-using LocalDataStorage;
+using GDF.LocalDataStorage;
 using MessagePipe;
 using NUnit.Framework;
 using UnityEngine;

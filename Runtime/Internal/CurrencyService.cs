@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using GDF.Currency.Config;
 using GDF.Currency.Data;
 using GDF.Currency.Messages;
-using LocalDataStorage;
+using GDF.LocalDataStorage;
 using MessagePipe;
 using UnityEngine;
 using UnityEngine.Scripting;
