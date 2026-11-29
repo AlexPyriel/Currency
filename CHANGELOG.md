@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.0.0] - 2026-11-23
+## [3.0.0] - 2026-11-29
 
 Amounts are `long`: code that stores balances in `int` must widen them.
 
