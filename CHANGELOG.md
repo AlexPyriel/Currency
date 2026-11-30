@@ -2,6 +2,9 @@
 
 ## [4.0.0] - 2026-11-30
 
+Breaking release: requires `com.gdf.config-repository` 2.0.0 and `com.gdf.local-data-storage` 5.0.0 with their `GDF.*`
+namespaces; the Currency API does not change.
+
 ### Changed (breaking)
 
 - Requires `com.gdf.config-repository` 2.0.0 and `com.gdf.local-data-storage` 5.0.0, whose namespace is
