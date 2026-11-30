@@ -40,7 +40,7 @@ already has:
 
 ```json
 "com.gdf.currency": "https://github.com/AlexPyriel/Currency.git#v4.0.1",
-"com.gdf.config-repository": "https://github.com/AlexPyriel/ConfigRepository.git#v2.0.1",
+"com.gdf.config-repository": "https://github.com/AlexPyriel/ConfigRepository.git#v2.0.2",
 "com.gdf.local-data-storage": "https://github.com/AlexPyriel/LocalDataStorage.git#v5.0.1",
 "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
 "com.cysharp.messagepipe": "https://github.com/Cysharp/MessagePipe.git?path=src/MessagePipe.Unity/Assets/Plugins/MessagePipe#1.8.2"
