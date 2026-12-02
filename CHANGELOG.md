@@ -1,6 +1,6 @@
 # Changelog
 
-## [5.0.0] - Unreleased
+## [5.0.0] - 2026-12-02
 
 Breaking release: requires `com.gdf.config-repository` 3.0.0; the Currency API does not change.
 
