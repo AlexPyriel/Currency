@@ -26,8 +26,8 @@ Assembly name: `GDF.Currency`
 ## Requirements
 
 - Unity `6000.0+`
-- `com.gdf.config-repository` `1.2.0+`
-- `com.gdf.local-data-storage` `4.0.0+`
+- `com.gdf.config-repository` `3.0.0+`
+- `com.gdf.local-data-storage` `5.0.0+`
 - `com.cysharp.messagepipe` `1.8.2+` (required). The host registers MessagePipe once at its composition root;
   the package installer does not.
 - `jp.hadashikick.vcontainer` and `com.cysharp.messagepipe.vcontainer` when using the bundled installer.

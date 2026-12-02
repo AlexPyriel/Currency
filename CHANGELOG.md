@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.0.0] - Unreleased
+
+Breaking release: requires `com.gdf.config-repository` 3.0.0; the Currency API does not change.
+
+### Changed (breaking)
+
+- Requires `com.gdf.config-repository` 3.0.0. The package's own API does not change.
+
+### Changed
+
+- README requirements list the versions the package depends on.
+
 ## [4.0.1] - 2026-11-30
 
 Patch release: the 4.0.0 changelog section opens with its summary. No code changes.
