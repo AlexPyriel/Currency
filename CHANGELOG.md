@@ -1,5 +1,9 @@
 # Changelog
 
+## [6.0.0] - 2026-12-03
+
+Breaking release: requires `com.gdf.config-repository` 4.0.0 and `com.gdf.local-data-storage` 6.0.0. No API changes.
+
 ## [5.0.0] - 2026-12-02
 
 Breaking release: requires `com.gdf.config-repository` 3.0.0; the Currency API does not change.

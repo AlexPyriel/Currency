@@ -26,8 +26,8 @@ Assembly name: `GDF.Currency`
 ## Requirements
 
 - Unity `6000.0+`
-- `com.gdf.config-repository` `3.0.0+`
-- `com.gdf.local-data-storage` `5.0.0+`
+- `com.gdf.config-repository` `4.0.0+`
+- `com.gdf.local-data-storage` `6.0.0+`
 - `com.cysharp.messagepipe` `1.8.2+` (required). The host registers MessagePipe once at its composition root;
   the package installer does not.
 - `jp.hadashikick.vcontainer` and `com.cysharp.messagepipe.vcontainer` when using the bundled installer.
@@ -39,9 +39,9 @@ numbers from a package's own `dependencies`, so it cannot fetch git-hosted ones 
 already has:
 
 ```json
-"com.gdf.currency": "https://github.com/AlexPyriel/Currency.git#v5.0.0",
-"com.gdf.config-repository": "https://github.com/AlexPyriel/ConfigRepository.git#v3.0.0",
-"com.gdf.local-data-storage": "https://github.com/AlexPyriel/LocalDataStorage.git#v5.0.1",
+"com.gdf.currency": "https://github.com/AlexPyriel/Currency.git#v6.0.0",
+"com.gdf.config-repository": "https://github.com/AlexPyriel/ConfigRepository.git#v4.0.0",
+"com.gdf.local-data-storage": "https://github.com/AlexPyriel/LocalDataStorage.git#v6.0.0",
 "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
 "com.cysharp.messagepipe": "https://github.com/Cysharp/MessagePipe.git?path=src/MessagePipe.Unity/Assets/Plugins/MessagePipe#1.8.2"
 ```
@@ -53,7 +53,7 @@ For development tracking (not recommended for production), use `#main` instead o
 You can also install it from Unity Package Manager:
 
 - `Window -> Package Manager -> + -> Add package from git URL...`
-- `https://github.com/AlexPyriel/Currency.git#v5.0.0`
+- `https://github.com/AlexPyriel/Currency.git#v6.0.0`
 
 ## Usage
 
@@ -127,6 +127,12 @@ _spendRejected.Subscribe(message => _shop.OfferPack(message.CurrencyId, message.
 `Initialize` publishes nothing. `CurrencySpendRejectedMessage` is published only for insufficient funds, not for
 unknown identifiers or non-positive amounts. Messages go out one at a time in the order of the changes; a subscriber
 exception is logged and does not reach the mutating call, and the remaining messages are still delivered.
+
+## Upgrading from 5.x
+
+- Update `com.gdf.config-repository` to 4.0.0 and `com.gdf.local-data-storage` to 6.0.0; the Currency API does not
+  change. Code that filled a `CurrencyRepository` through `TrySet` in tests writes through
+  `IConfigWriter<string, CurrencyConfig>` now (editor only).
 
 ## Assembly Definition Notes
 

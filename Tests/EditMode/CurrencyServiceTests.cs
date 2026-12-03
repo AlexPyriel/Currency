@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using GDF.ConfigRepository;
 using GDF.Currency.Config;
 using GDF.Currency.Data;
 using GDF.Currency.Messages;
@@ -232,8 +233,8 @@ namespace GDF.Currency.Tests.EditMode
 
         private static void SeedRepository(CurrencyRepository repo, string id)
         {
-            // Repository.TrySet wires the id; DefaultValue stays 0 (it is a private serialized field).
-            repo.TrySet(id, new CurrencyConfig());
+            // The editor-only writer wires the id; DefaultValue stays 0 (it is a private serialized field).
+            ((IConfigWriter<string, CurrencyConfig>)repo).TrySet(id, new CurrencyConfig());
         }
     }
 }

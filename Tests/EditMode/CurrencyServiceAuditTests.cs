@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using GDF.ConfigRepository;
 using GDF.Currency.Config;
 using GDF.Currency.Messages;
 using GDF.Currency.Tests.EditMode.Fakes;
@@ -24,7 +25,7 @@ namespace GDF.Currency.Tests.EditMode
         public void SetUp()
         {
             _repo = ScriptableObject.CreateInstance<CurrencyRepository>();
-            _repo.TrySet("gold", new CurrencyConfig());
+            ((IConfigWriter<string, CurrencyConfig>)_repo).TrySet("gold", new CurrencyConfig());
 
             BuiltinContainerBuilder builder = new();
             builder.AddMessagePipe();
